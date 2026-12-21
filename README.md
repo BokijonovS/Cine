@@ -23,8 +23,8 @@ My reference was **Blackmagic Camera**. I copied one idea on purpose: **hold the
 | **White balance** | Kelvin and tint, turned into the red, green and blue gains the sensor accepts. |
 | **Focus** | Distance in metres, converted to dioptres, then to the lens position. |
 | **Monitor** | One Metal shader draws the live picture with a LUT, false colour, zebra and focus peaking. |
-| **Recorder** | `AVAssetWriter` writes ProRes, HEVC or H.264, in Rec.709, HLG or Apple Log. VideoToolbox cuts the upright 16:9 crop. |
-| **Audio** | Live level meters, recorded with the take. If you say no to the mic, Cine still records video, without sound. |
+| **Recorder** | `AVAssetWriter` writes ProRes, HEVC or H.264, in Rec.709, HLG or Apple Log where the iPhone supports them (otherwise it falls back to HEVC). VideoToolbox crops every frame to 16:9. |
+| **Audio** | Live level meters, and the sound is recorded into the clip. If you say no to the mic, Cine still records video, without sound. |
 
 Settings › **This iPhone's camera** shows what your phone's hardware allows, read live from each lens.
 
@@ -49,7 +49,8 @@ You don't need a paid developer account. A free Apple ID works.
 
 1. Clone this repo and open `Cine.xcodeproj` in Xcode 26 or later.
 2. Select the **Cine** target › **Signing & Capabilities**. Pick your own team (your Apple ID), and change the bundle identifier to something unique, like `com.yourname.cine`.
-3. Plug in your iPhone (iOS 17 or later) and press Run. The first time, allow the developer on the phone in **Settings › General › VPN & Device Management**.
+3. On the iPhone (iOS 17 or later), turn on **Settings › Privacy & Security › Developer Mode**.
+4. Plug in the iPhone and press Run. The first time, trust the developer on the phone in **Settings › General › VPN & Device Management**.
 
 The camera needs a real iPhone. The simulator only shows a test picture.
 
